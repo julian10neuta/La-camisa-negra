@@ -116,6 +116,52 @@ export async function listDislikes() {
   return res.json(); // [{ spotify_track_id }]
 }
 
+// ─── Dashboard ────────────────────────────────────────────────────────────────
+
+// La pantalla del Dashboard entera en UNA llamada: los tres top-5 de la ventana,
+// el resumen de escucha y las recomendaciones. Lo compone el dashboard_service
+// llamando por dentro a music_service y recommendation_service, así que el
+// navegador hace un viaje en vez de tres.
+//
+// Devuelve { window, top:{songs,artists,albums}, stats, recommendations, failed }.
+// `failed` lista las secciones cuyo servicio falló: vienen a null y la pantalla
+// debe decirlo en vez de pintar ceros, que mentirían.
+//
+//  - days   : ventana de las ESTADÍSTICAS (el diseño pide 24h y 7d -> 1 y 7)
+//  - period : el de las RECOMENDACIONES (semanal/mensual), de los Ajustes.
+//    Son cosas distintas: mirar tus stats de hoy no cambia tus recomendaciones.
+export async function getDashboard({ days = 7, top = 5, period, limit } = {}) {
+  const qs = new URLSearchParams({ days, top });
+  if (period) qs.set("period", period);
+  if (limit) qs.set("limit", limit);
+  const res = await fetch(`${GATEWAY}/dashboard?${qs}`, { headers: authHeaders() });
+  await ensureOk(res);
+  return res.json();
+}
+
+// ─── Historial y estadísticas (Home) ──────────────────────────────────────────
+
+// "Sigue escuchando": últimas canciones reproducidas, sin repetidos. Vienen con
+// la misma forma que las recomendaciones (+ last_played), así que el reproductor
+// las acepta tal cual.
+export async function getHistory(limit = 8) {
+  const res = await fetch(`${GATEWAY}/music/interactions/history?limit=${limit}`, {
+    headers: authHeaders(),
+  });
+  await ensureOk(res);
+  return res.json();
+}
+
+// "Tu semana en Wavely": { plays, distinct_songs, seconds_listened, top_artist,
+// top_artist_plays, days, since }. Sale entero de nuestra base, sin tocar Spotify.
+export async function getStats(days = 7) {
+  const res = await fetch(`${GATEWAY}/music/interactions/stats?days=${days}`, {
+    headers: authHeaders(),
+  });
+  await ensureOk(res);
+  return res.json();
+}
+
 // ─── Reproducción ─────────────────────────────────────────────────────────────
 
 // Reporta el resultado de una reproducción para alimentar las recomendaciones.
@@ -172,22 +218,66 @@ export const getPlaylistTracksById = async (playlistId) => {
 
 // ─── Recomendaciones ──────────────────────────────────────────────────────────
 
-// Devuelve { tracks, playlist_id, playlist_url, generated }.
-// Si hay una playlist reciente la devuelve tal cual; si no, la genera (puede
-// tardar unos segundos porque consulta a Spotify).
-export async function getRecommendations() {
-  const res = await fetch(`${GATEWAY}/recommendations/list`, {
+// `period` ("weekly"|"monthly") y `limit` salen de los Ajustes del usuario. Si no
+// se pasan, el backend aplica sus defaults — por eso quien no los necesite (el
+// reproductor, que solo quiere canciones para la cola) puede seguir llamando sin
+// argumentos.
+function recQuery({ period, limit } = {}) {
+  const qs = new URLSearchParams();
+  if (period) qs.set("period", period);
+  if (limit) qs.set("limit", limit);
+  const s = qs.toString();
+  return s ? `?${s}` : "";
+}
+
+// Devuelve { tracks, playlist_id, playlist_url, generated, period, last_updated,
+// next_refresh }. Si hay una playlist reciente para ese período la devuelve tal
+// cual; si no, la genera (puede tardar unos segundos porque consulta a Spotify).
+// `next_refresh` lo calcula el backend, que es quien manda sobre la caducidad.
+export async function getRecommendations(opts) {
+  const res = await fetch(`${GATEWAY}/recommendations/list${recQuery(opts)}`, {
     headers: authHeaders(),
   });
   await ensureOk(res);
   return res.json();
 }
 
-// Fuerza la regeneración de las recomendaciones.
-export async function refreshRecommendations() {
-  const res = await fetch(`${GATEWAY}/recommendations/refresh`, {
+// Fuerza la regeneración de las recomendaciones de ese período.
+export async function refreshRecommendations(opts) {
+  const res = await fetch(`${GATEWAY}/recommendations/refresh${recQuery(opts)}`, {
     method: "POST",
     headers: authHeaders(),
+  });
+  await ensureOk(res);
+  return res.json();
+}
+
+// ─── Chat IA (RAG) ──────────────────────────────────────────────────────────
+
+// Pregunta sobre una canción. El backend busca el artículo de Wikipedia que
+// habla de ella y responde SOLO con eso, citando la fuente.
+//
+// Responde siempre 200 con un campo `mode` que dice qué pasó:
+//   "answer"         -> { answer, source: {title, url, lang}, context_kind }
+//   "no_context"     -> { message }  no hay información fiable de esa canción
+//   "retrieval_only" -> { message, excerpt, source }  hay fuente pero no
+//                       generador (falta la clave de Gemini o está caído)
+// Por eso la página nunca trata la respuesta como un error: los tres casos son
+// algo que mostrarle al usuario.
+// `song` es opcional pero conviene mandarlo: la búsqueda del catálogo va
+// directa a Spotify y no guarda nada en nuestra base, así que una canción recién
+// buscada no existe ahí todavía. Mandando nombre y artista, el backend sabe
+// igual de qué canción hablamos en vez de responder 404.
+export async function askAboutSong(spotifyTrackId, question, song = null) {
+  const res = await fetch(`${GATEWAY}/rag/ask`, {
+    method: "POST",
+    headers: { ...authHeaders(), "Content-Type": "application/json" },
+    body: JSON.stringify({
+      track_id: spotifyTrackId,
+      question,
+      name: song?.name ?? null,
+      artist: song?.artist ?? null,
+    }),
   });
   await ensureOk(res);
   return res.json();

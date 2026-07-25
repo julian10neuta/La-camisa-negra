@@ -18,7 +18,9 @@ app.add_middleware(
 SERVICES = {
     "auth":  "http://authentication_service:8001",
     "music": "http://music_service:8002",
+    "dashboard": "http://dashboard_service:8005",
     "recommendation": "http://recommendation_service:8004",
+    "rag": "http://rag_service:8006",
 }
 
 
@@ -94,6 +96,31 @@ async def proxy_music(path: str, request: Request):
     )
 
 
+# ─── Rutas protegidas: dashboard ─────────────────────────────────────────────
+
+@app.api_route("/dashboard{path:path}", methods=["GET"])
+async def proxy_dashboard(path: str, request: Request):
+    """
+    Rutas del dashboard_service — requieren JWT válido.
+
+    Nota sobre el patrón de la ruta: es "/dashboard{path:path}" y no
+    "/dashboard/{path:path}" como las demás, porque este servicio expone la raíz
+    ("/dashboard", sin nada detrás). Con la barra obligatoria, GET /dashboard no
+    casaría con nada y daría 404.
+
+    Solo GET: este servicio no escribe nada, solo lee y compone.
+    """
+    spotify_id = extract_spotify_id_from_request(request)
+
+    target_url = f"{SERVICES['dashboard']}/dashboard{path}"
+
+    return await proxy_request(
+        target_url,
+        request,
+        extra_headers={"X-Spotify-ID": spotify_id},
+    )
+
+
 # ─── Rutas protegidas: recommendation ────────────────────────────────────────
 
 @app.api_route("/recommendations/{path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"])
@@ -105,6 +132,25 @@ async def proxy_recommendation(path: str, request: Request):
     spotify_id = extract_spotify_id_from_request(request)
 
     target_url = f"{SERVICES['recommendation']}/recommendations/{path}"
+
+    return await proxy_request(
+        target_url,
+        request,
+        extra_headers={"X-Spotify-ID": spotify_id},
+    )
+
+
+# ─── Rutas protegidas: rag ───────────────────────────────────────────────────
+
+@app.api_route("/rag/{path:path}", methods=["GET", "POST"])
+async def proxy_rag(path: str, request: Request):
+    """
+    Rutas del rag_service (chat sobre canciones) — requieren JWT válido.
+    Mismo patrón que music: el gateway valida el token e inyecta X-Spotify-ID.
+    """
+    spotify_id = extract_spotify_id_from_request(request)
+
+    target_url = f"{SERVICES['rag']}/rag/{path}"
 
     return await proxy_request(
         target_url,
