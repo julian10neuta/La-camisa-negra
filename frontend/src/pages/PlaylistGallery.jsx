@@ -95,9 +95,8 @@ function PlaylistGallery() {
     }
   };
 
-  const detailPlaylist = (playlist_id) => {
-    
-    navigate(`/playlists/${playlist_id}`);
+  const detailPlaylist = (playlist_id, playlist_name) => {
+    navigate(`/playlists/${playlist_id}`, {state: {playlistName: playlist_name}});
     return;
   }
 
@@ -110,7 +109,7 @@ function PlaylistGallery() {
       <table className="playlist-table">
         <tbody>
           {playlists.map((playlist, index) => (
-            <tr key={playlist.id} onClick={() => detailPlaylist(playlist.id)}>
+            <tr key={playlist.id} onClick={() => detailPlaylist(playlist.id, playlist.name)}>
               <td>
                 <div className="album-cell">
                   <span className="playlist-cover" />

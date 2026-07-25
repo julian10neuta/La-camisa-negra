@@ -1,4 +1,4 @@
-import { NavLink, useNavigate, useParams } from "react-router-dom" 
+import { NavLink, useNavigate, useParams, useLocation } from "react-router-dom" 
 import Layout from "../components/Layout";
 import { useEffect, useState} from "react";
 import { getPlaylistTracksById,
@@ -19,11 +19,12 @@ function buildTrackList(rawTracks = []) {
 
 function PlaylistDetail(){
     const navigate = useNavigate();
+    const location = useLocation();
     const { playlistId } = useParams();
     const [loading, setLoading] = useState(true);
     const [playlist, setPlaylist] = useState(null);
     const player = usePlayer();
-    var { playlistName } = "Default name"
+    const {playlistName} = location.state || {playlistName : "Default Name"};
 
     useEffect(() => {
         if (!playlistId) {
