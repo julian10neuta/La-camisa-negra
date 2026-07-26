@@ -33,6 +33,9 @@
   --accent-hover:  #f472b6;
   --accent-soft:   rgba(var(--accent-rgb), 0.15);
 
+  /* Color rojo de acciones negativas */ 
+  --negative-action: #fc0000a0;
+
   /* Acento secundario: el violeta del degradado de marca y de los fulgores
      de fondo. Cambia junto con el principal en las paletas de daltonismo. */
   --accent-2:      #a855f7;
@@ -233,6 +236,25 @@ button {
 
 .icon-btn.is-active {
   color: var(--accent);
+}
+
+.icon-btn.negative-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1rem;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.icon-btn.negative-action:hover {
+  color: var(--text);
+  background: var(--negative-action);
 }
 
 /* Dislike activo: lo atenuamos y le damos un fondo tenue para distinguirlo. */

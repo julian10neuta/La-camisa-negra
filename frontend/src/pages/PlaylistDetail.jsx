@@ -121,7 +121,7 @@ function PlaylistDetail(){
                             </button>
 
                             <button
-                            className="icon-btn"
+                            className="icon-btn negative-action"
                             onClick={() => handleRemoveTrack(track.spotify_track_id)}
                             title="Eliminar de la playlist"
                             aria-label="Eliminar de la playlist"
