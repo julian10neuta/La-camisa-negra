@@ -4,7 +4,8 @@ import { useEffect, useState} from "react";
 import { 
     getPlaylistTracksById,
     getToken,
-    removeTrackFromPlaylist
+    removeTrackFromPlaylist,
+    deleteCurrentPlaylist
  } from "../api";
 import { usePlayer } from "../player/PlayerContext";
 
@@ -70,6 +71,17 @@ function PlaylistDetail(){
         }
     }
 
+    const handleDeletePlaylist = async() => {
+        try {
+            await deleteCurrentPlaylist(playlistId);
+            console.log('Playlist eliminada:', {id : playlistId, name : playlistName});
+            handleGoBack();
+        }
+        catch (err) {
+            console.error("Failed to delete playlist: ", err);
+        }
+    }
+
     const displayTracks = () => {
     if (loading) {
         return <p>Cargando canciones...</p>;
@@ -125,7 +137,7 @@ function PlaylistDetail(){
                             onClick={() => handleRemoveTrack(track.spotify_track_id)}
                             title="Eliminar de la playlist"
                             aria-label="Eliminar de la playlist"
-                            >
+                            > {/* TODO Éste botón debería promptear una ventana de confirmación */} 
                             Ɵ
                             </button>
                         </div>
@@ -141,9 +153,18 @@ function PlaylistDetail(){
         <Layout>
             <div>
                 <h1 className="page-title"> {playlistName} </h1>
-                <NavLink to="/playlists" className="navlink">
-                        <span> Volver a playlists</span>
-                </NavLink>
+                <div style={{display:"flex", justifyContent: "space-between"}}>
+                    <NavLink to="/playlists" className="navlink">
+                            <span> Volver a playlists</span>
+                    </NavLink>
+                    <button 
+                        className="btn-delete-playlist"
+                        onClick={() => handleDeletePlaylist()}
+                        title="Eliminar de la playlist"
+                        aria-label="Eliminar de la playlist"> 
+                        Eliminar playlist
+                    </button>
+                </div>
 
                 {displayTracks()}
 

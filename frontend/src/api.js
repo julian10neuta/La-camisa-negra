@@ -221,7 +221,7 @@ export async function removeTrackFromPlaylist(playlistId, trackId) {
     method: "DELETE",
     headers: {
       ...authHeaders(),
-      "Content-Type": "application/json",
+      "Content-Type": "application/json", // router lo leerá como una lista entonces no puede solo leerlo y ya
     },
     body: JSON.stringify({track_ids: [trackId]}),
   })
@@ -229,6 +229,16 @@ export async function removeTrackFromPlaylist(playlistId, trackId) {
   await ensureOk(res)
   return res.json(); // {confirmación}
 } 
+
+export async function deleteCurrentPlaylist(playlistId) {
+  const res = await fetch(`${GATEWAY}/music/playlists/${playlistId}`,{
+    method: "DELETE",
+    headers: authHeaders(),
+  });
+
+  await ensureOk(res)
+  return res.json(); // {confirmación}
+}
 // ─── Recomendaciones ──────────────────────────────────────────────────────────
 
 // `period` ("weekly"|"monthly") y `limit` salen de los Ajustes del usuario. Si no

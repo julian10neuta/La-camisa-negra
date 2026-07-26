@@ -1070,6 +1070,25 @@ button {
    Playlists
    ========================================================================== */
 
+.btn-delete-playlist {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-delete-playlist:hover {
+  color: var(--text);
+  background: var(--negative-action);
+  border-color: var(--accent);
+}
+
 .playlist-counter {
   color: var(--text-faint);
   font-size: 14px;
