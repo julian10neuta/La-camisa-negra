@@ -1,8 +1,10 @@
 import { NavLink, useNavigate, useParams, useLocation } from "react-router-dom" 
 import Layout from "../components/Layout";
 import { useEffect, useState} from "react";
-import { getPlaylistTracksById,
-    getToken
+import { 
+    getPlaylistTracksById,
+    getToken,
+    removeTrackFromPlaylist
  } from "../api";
 import { usePlayer } from "../player/PlayerContext";
 
@@ -58,6 +60,16 @@ function PlaylistDetail(){
         navigate(`/playlists`);
     }
 
+    const handleRemoveTrack = async (spotify_track_id) => {
+        try {
+            await removeTrackFromPlaylist(playlistId, spotify_track_id);
+            setPlaylist((prev) => prev.filter((t) => t.spotify_track_id !== spotify_track_id));
+        }
+        catch (err) {
+            console.error("Failed to remove track:", err);
+        }
+    }
+
     const displayTracks = () => {
     if (loading) {
         return <p>Cargando canciones...</p>;
@@ -106,6 +118,15 @@ function PlaylistDetail(){
                             aria-label="Reproducir"
                             >
                             ▶
+                            </button>
+
+                            <button
+                            className="icon-btn"
+                            onClick={() => handleRemoveTrack(track.spotify_track_id)}
+                            title="Eliminar de la playlist"
+                            aria-label="Eliminar de la playlist"
+                            >
+                            Ɵ
                             </button>
                         </div>
                     </td>
