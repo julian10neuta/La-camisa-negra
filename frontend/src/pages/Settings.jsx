@@ -92,7 +92,7 @@ const REC_COUNTS = [
 const PALETTES = [
   {
     value: "default",
-    name: "Wavely",
+    name: "Aurora",
     desc: "La paleta original, con acento magenta.",
   },
   {
@@ -174,7 +174,7 @@ export default function Settings() {
           <div className="setting__head">
             <span className="setting__label">Colores</span>
             <span className="setting__hint">
-              El magenta de Wavely se ve gris con las deficiencias de rojo-verde.
+              El magenta de Aurora se ve gris con las deficiencias de rojo-verde.
               Estas paletas cambian los acentos por combinaciones que sí se
               distinguen.
             </span>

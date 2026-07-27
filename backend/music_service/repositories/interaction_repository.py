@@ -255,7 +255,7 @@ class InteractionRepository:
     @staticmethod
     def get_stats(db: Session, user_id: int, since: datetime) -> dict:
         """
-        Para el "Tu semana en Wavely" del Home: resumen de la actividad del
+        Para el "Tu semana en Aurora" del Home: resumen de la actividad del
         usuario desde `since`.
 
         Nota sobre los minutos: se suman los segundos de las reproducciones Y de

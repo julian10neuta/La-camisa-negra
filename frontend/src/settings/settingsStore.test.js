@@ -20,7 +20,7 @@ describe("loadSettings / sanitize", () => {
   });
 
   it("un valor inválido cae al default, uno válido se conserva", () => {
-    localStorage.setItem("wavely:settings", JSON.stringify({
+    localStorage.setItem("aurora:settings", JSON.stringify({
       fontSize: "gigante",   // inválido → default "md"
       palette: "protanopia", // válido → se conserva
       recCount: 999,         // no está en [10,15,25] → default 15
@@ -32,7 +32,7 @@ describe("loadSettings / sanitize", () => {
   });
 
   it("recorta el apodo a 32 caracteres y respeta el booleano autoplay", () => {
-    localStorage.setItem("wavely:settings", JSON.stringify({
+    localStorage.setItem("aurora:settings", JSON.stringify({
       nickname: "x".repeat(50), autoplay: false,
     }));
     const s = loadSettings();
@@ -41,12 +41,12 @@ describe("loadSettings / sanitize", () => {
   });
 
   it("un JSON corrupto no revienta: devuelve defaults", () => {
-    localStorage.setItem("wavely:settings", "{roto");
+    localStorage.setItem("aurora:settings", "{roto");
     expect(loadSettings()).toEqual(DEFAULTS);
   });
 
   it("autoplay no booleano se ignora (queda el default true)", () => {
-    localStorage.setItem("wavely:settings", JSON.stringify({ autoplay: "sí" }));
+    localStorage.setItem("aurora:settings", JSON.stringify({ autoplay: "sí" }));
     expect(loadSettings().autoplay).toBe(true);
   });
 });

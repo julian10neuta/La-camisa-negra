@@ -10,6 +10,6 @@ it("jsdom da document y localStorage", () => {
 });
 
 it("renderiza un componente y aplica los matchers de jest-dom", () => {
-  render(<h1>Wavely</h1>);
-  expect(screen.getByRole("heading")).toHaveTextContent("Wavely");
+  render(<h1>Aurora</h1>);
+  expect(screen.getByRole("heading")).toHaveTextContent("Aurora");
 });

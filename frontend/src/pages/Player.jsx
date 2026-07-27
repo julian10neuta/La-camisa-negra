@@ -55,7 +55,7 @@ export default function Player() {
       setStatus('Cargando Spotify Web Playback SDK...')
       window.onSpotifyWebPlaybackSDKReady = () => {
         const player = new window.Spotify.Player({
-          name: 'Wavely Test Player',
+          name: 'Aurora Test Player',
           getOAuthToken: (cb) => cb(tokenRef.current),
           volume: 0.5,
         })

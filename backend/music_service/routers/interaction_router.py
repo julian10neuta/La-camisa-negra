@@ -254,7 +254,7 @@ async def listening_stats(
     db: Session = Depends(get_db),
 ):
     """
-    "Tu semana en Wavely": cuántas canciones escuchó el usuario, cuánto tiempo y
+    "Tu semana en Aurora": cuántas canciones escuchó el usuario, cuánto tiempo y
     quién fue su artista más escuchado en los últimos `days` días.
 
     Todo sale de nuestra propia base de datos: cero llamadas a Spotify.

@@ -1,6 +1,6 @@
 // src/pages/Login.jsx
 // ----------------------------------------------------------------------------
-// Pantalla de inicio de sesión (diseño Wavely). El login está 100% delegado a
+// Pantalla de inicio de sesión (diseño Aurora). El login está 100% delegado a
 // Spotify vía OAuth 2.0: esta pantalla solo arranca el flujo (pide la URL de
 // autorización al backend y redirige) y avisa si hubo cancelación/error para
 // reintentar.
@@ -54,7 +54,7 @@ export default function Login() {
       <div className="login-card">
         <span className="brand">
           <span className="brand__badge">♪</span>
-          Wavely
+          Aurora
         </span>
 
         <p className="login-tagline">
@@ -89,7 +89,7 @@ export default function Login() {
       </div>
 
       <p className="login-disclaimer">
-        Wavely usa la API de Spotify exclusivamente para autenticación y acceso al
+        Aurora usa la API de Spotify exclusivamente para autenticación y acceso al
         catálogo musical. No almacenamos tu contraseña.
       </p>
 

@@ -152,7 +152,7 @@ export async function getHistory(limit = 8) {
   return res.json();
 }
 
-// "Tu semana en Wavely": { plays, distinct_songs, seconds_listened, top_artist,
+// "Tu semana en Aurora": { plays, distinct_songs, seconds_listened, top_artist,
 // top_artist_plays, days, since }. Sale entero de nuestra base, sin tocar Spotify.
 export async function getStats(days = 7) {
   const res = await fetch(`${GATEWAY}/music/interactions/stats?days=${days}`, {

@@ -16,7 +16,12 @@
 // equivocado.
 // ----------------------------------------------------------------------------
 
-const STORAGE_KEY = "wavely:settings";
+const STORAGE_KEY = "aurora:settings";
+
+// Clave anterior al cambio de marca (Wavely → Aurora). Se lee solo si todavía
+// no hay ajustes bajo la clave nueva, para que a quien ya usaba la app no se le
+// reinicien las preferencias; la primera escritura las pasa a la clave nueva.
+const LEGACY_STORAGE_KEY = "wavely:settings";
 
 // `reduceMotion: "system"` = obedecer la preferencia del sistema operativo
 // (prefers-reduced-motion). Es el default correcto: si alguien ya le dijo a su
@@ -59,7 +64,9 @@ function sanitize(raw) {
 
 export function loadSettings() {
   try {
-    return sanitize(JSON.parse(localStorage.getItem(STORAGE_KEY)));
+    const raw =
+      localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
+    return sanitize(JSON.parse(raw));
   } catch {
     return { ...DEFAULTS };
   }

@@ -247,9 +247,9 @@ export default function Home() {
         )}
       </Section>
 
-      {/* ─── Tu semana en Wavely ──────────────────────────────────────────── */}
+      {/* ─── Tu semana en Aurora ──────────────────────────────────────────── */}
       {stats && (
-        <Section title="Tu semana en Wavely">
+        <Section title="Tu semana en Aurora">
           <div className="stat-row">
             <Stat label="Reproducciones" value={compact(stats.plays)} />
             <Stat label="Minutos escuchados" value={compact(Math.round(stats.seconds_listened / 60))} />

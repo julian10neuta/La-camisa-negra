@@ -180,7 +180,7 @@ export function PlayerProvider({ children }) {
     initPromiseRef.current = new Promise((resolve, reject) => {
       const onReadySDK = () => {
         const player = new window.Spotify.Player({
-          name: "Wavely Web Player",
+          name: "Aurora Web Player",
           getOAuthToken: (cb) => {
             getSpotifyToken(spotifyId)
               .then((t) => cb(t))

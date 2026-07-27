@@ -1,5 +1,5 @@
 /* ============================================================================
-   Wavely — tema global
+   Aurora — tema global
    Paleta oscura con acento magenta, según el diseño (FOURTH INSTALLMENT).
    Aquí viven las variables de color y las clases reutilizables por todas las
    pantallas (nav, barra de reproductor, botones, inputs, tabla de resultados,
@@ -27,7 +27,7 @@
   --text-muted:  #9a9ab0;
   --text-faint:  #6b6b82;
 
-  /* Acento (magenta/rosa Wavely) */
+  /* Acento (magenta/rosa Aurora) */
   --accent:        #ec4899;
   --accent-rgb:    236, 72, 153;
   --accent-hover:  #f472b6;
@@ -71,7 +71,7 @@ html[data-font-size="xl"] { --font-scale: 1.3; }
 
 /* ============================================================================
    Paletas para daltonismo
-   El magenta de Wavely es justo el color que se pierde en las deficiencias
+   El magenta de Aurora es justo el color que se pierde en las deficiencias
    rojo-verde (protanopía y deuteranopía): se ve como un gris sucio, así que el
    acento deja de distinguirse de un botón apagado. En esos dos casos el acento
    pasa a azul, que ambas ven bien, con un ámbar de apoyo (azul+ámbar es el par
@@ -370,7 +370,7 @@ button {
 }
 
 /* ============================================================================
-   Marca Wavely
+   Marca Aurora
    ========================================================================== */
 
 .brand {

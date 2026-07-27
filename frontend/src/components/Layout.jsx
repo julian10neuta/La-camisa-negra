@@ -35,7 +35,7 @@ function Brand() {
   return (
     <span className="brand">
       <span className="brand__badge">♪</span>
-      Wavely
+      Aurora
     </span>
   );
 }

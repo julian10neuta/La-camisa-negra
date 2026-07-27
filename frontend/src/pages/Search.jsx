@@ -1,6 +1,6 @@
 // src/pages/Search.jsx
 // ----------------------------------------------------------------------------
-// Pantalla de búsqueda (diseño Wavely). Busca en el catálogo de Spotify a
+// Pantalla de búsqueda (diseño Aurora). Busca en el catálogo de Spotify a
 // través del gateway y muestra los resultados en una tabla. Estados:
 //   - inicial: aún no se ha buscado
 //   - resultados: hay coincidencias

@@ -45,13 +45,13 @@ from .profile import build_profile
 PERIODS = {
     "weekly": {
         "stale_after": timedelta(days=7),
-        "playlist_name": "Wavely — Recomendado para ti (semanal)",
-        "playlist_desc": "Recomendaciones de Wavely según tu escucha. Se renuevan cada semana.",
+        "playlist_name": "Aurora — Recomendado para ti (semanal)",
+        "playlist_desc": "Recomendaciones de Aurora según tu escucha. Se renuevan cada semana.",
     },
     "monthly": {
         "stale_after": timedelta(days=30),
-        "playlist_name": "Wavely — Recomendado para ti (mensual)",
-        "playlist_desc": "Recomendaciones de Wavely según tu escucha. Se renuevan cada mes.",
+        "playlist_name": "Aurora — Recomendado para ti (mensual)",
+        "playlist_desc": "Recomendaciones de Aurora según tu escucha. Se renuevan cada mes.",
     },
 }
 DEFAULT_PERIOD = "weekly"

@@ -41,7 +41,7 @@ TIMEOUT = 30
 MARCA_LECTURA = "[MI LECTURA]"
 
 INSTRUCCIONES = f"""\
-Eres un asistente que habla de música dentro de la aplicación Wavely.
+Eres un asistente que habla de música dentro de la aplicación Aurora.
 
 Tu respuesta tiene DOS partes, y la diferencia entre ellas es lo más importante
 de tu trabajo:
@@ -74,7 +74,7 @@ FORMA:
 # Cuando no hay artículo que consultar. Aquí no hay nada que comprobar, así que
 # la respuesta entera es "lectura propia" y la interfaz la marca como tal.
 INSTRUCCIONES_SIN_FUENTE = """\
-Eres un asistente que habla de música dentro de la aplicación Wavely.
+Eres un asistente que habla de música dentro de la aplicación Aurora.
 
 No encontramos ninguna fuente sobre esta canción, así que responderás solo con
 lo que sepas por tu cuenta. El usuario ya está avisado de que esta respuesta no

@@ -25,7 +25,7 @@ it("expone los ajustes por defecto y permite cambiarlos (persistiendo)", () => {
   act(() => api.set("palette", "tritanopia"));
   expect(screen.getByTestId("palette")).toHaveTextContent("tritanopia");
   // se guardó en localStorage
-  expect(JSON.parse(localStorage.getItem("wavely:settings")).palette).toBe("tritanopia");
+  expect(JSON.parse(localStorage.getItem("aurora:settings")).palette).toBe("tritanopia");
 });
 
 it("reset vuelve a los valores por defecto", () => {
