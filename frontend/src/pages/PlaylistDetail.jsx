@@ -1,8 +1,11 @@
-import { NavLink, useNavigate, useParams } from "react-router-dom" 
+import { NavLink, useNavigate, useParams, useLocation } from "react-router-dom" 
 import Layout from "../components/Layout";
 import { useEffect, useState} from "react";
-import { getPlaylistTracksById,
-    getToken
+import { 
+    getPlaylistTracksById,
+    getToken,
+    removeTrackFromPlaylist,
+    deleteCurrentPlaylist
  } from "../api";
 import { usePlayer } from "../player/PlayerContext";
 
@@ -19,11 +22,12 @@ function buildTrackList(rawTracks = []) {
 
 function PlaylistDetail(){
     const navigate = useNavigate();
+    const location = useLocation();
     const { playlistId } = useParams();
     const [loading, setLoading] = useState(true);
     const [playlist, setPlaylist] = useState(null);
     const player = usePlayer();
-    var { playlistName } = "Default name"
+    const {playlistName} = location.state || {playlistName : "Default Name"};
 
     useEffect(() => {
         if (!playlistId) {
@@ -39,7 +43,7 @@ function PlaylistDetail(){
             try {
                 const data = await getPlaylistTracksById(playlistId);
                 const normalizedTracks = buildTrackList(data);
-                setPlaylist(/* normalizedTracks */data);
+                setPlaylist(normalizedTracks);
             } 
             catch (error) 
             {
@@ -55,6 +59,27 @@ function PlaylistDetail(){
 
     const handleGoBack = () => {
         navigate(`/playlists`);
+    }
+
+    const handleRemoveTrack = async (spotify_track_id) => {
+        try {
+            await removeTrackFromPlaylist(playlistId, spotify_track_id);
+            setPlaylist((prev) => prev.filter((t) => t.spotify_track_id !== spotify_track_id));
+        }
+        catch (err) {
+            console.error("Failed to remove track:", err);
+        }
+    }
+
+    const handleDeletePlaylist = async() => {
+        try {
+            await deleteCurrentPlaylist(playlistId);
+            console.log('Playlist eliminada:', {id : playlistId, name : playlistName});
+            handleGoBack();
+        }
+        catch (err) {
+            console.error("Failed to delete playlist: ", err);
+        }
     }
 
     const displayTracks = () => {
@@ -106,6 +131,15 @@ function PlaylistDetail(){
                             >
                             ▶
                             </button>
+
+                            <button
+                            className="icon-btn negative-action"
+                            onClick={() => handleRemoveTrack(track.spotify_track_id)}
+                            title="Eliminar de la playlist"
+                            aria-label="Eliminar de la playlist"
+                            > {/* TODO Éste botón debería promptear una ventana de confirmación */} 
+                            Ɵ
+                            </button>
                         </div>
                     </td>
                 </tr>
@@ -119,9 +153,18 @@ function PlaylistDetail(){
         <Layout>
             <div>
                 <h1 className="page-title"> {playlistName} </h1>
-                <NavLink to="/playlists" className="navlink">
-                        <span> Volver a playlists</span>
-                </NavLink>
+                <div style={{display:"flex", justifyContent: "space-between"}}>
+                    <NavLink to="/playlists" className="navlink">
+                            <span> Volver a playlists</span>
+                    </NavLink>
+                    <button 
+                        className="btn-delete-playlist"
+                        onClick={() => handleDeletePlaylist()}
+                        title="Eliminar de la playlist"
+                        aria-label="Eliminar de la playlist"> 
+                        Eliminar playlist
+                    </button>
+                </div>
 
                 {displayTracks()}
 

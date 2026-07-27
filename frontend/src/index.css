@@ -33,6 +33,9 @@
   --accent-hover:  #f472b6;
   --accent-soft:   rgba(var(--accent-rgb), 0.15);
 
+  /* Color rojo de acciones negativas */ 
+  --negative-action: #fc0000a0;
+
   /* Acento secundario: el violeta del degradado de marca y de los fulgores
      de fondo. Cambia junto con el principal en las paletas de daltonismo. */
   --accent-2:      #a855f7;
@@ -233,6 +236,25 @@ button {
 
 .icon-btn.is-active {
   color: var(--accent);
+}
+
+.icon-btn.negative-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1rem;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.icon-btn.negative-action:hover {
+  color: var(--text);
+  background: var(--negative-action);
 }
 
 /* Dislike activo: lo atenuamos y le damos un fondo tenue para distinguirlo. */
@@ -1048,6 +1070,25 @@ button {
    Playlists
    ========================================================================== */
 
+.btn-delete-playlist {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-delete-playlist:hover {
+  color: var(--text);
+  background: var(--negative-action);
+  border-color: var(--accent);
+}
+
 .playlist-counter {
   color: var(--text-faint);
   font-size: 14px;
@@ -1105,6 +1146,45 @@ button {
   right: 20%;
 }
 
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: 
+    linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(168, 85, 247, 0.14))
+    black;
+  padding: 24px;
+  border-radius: 50px;
+  min-width: 500px;
+  text-align: center;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.modal h1 {
+  margin-top: 25px;
+  margin-bottom: 50px;
+}
+
+.modal input {
+  margin-bottom: 5px;
+  field-sizing: content;
+  min-height: 40px;
+  max-height: 200px;
+  resize: none;
+}
 .go-back-btn {
   background: var(--accent-soft);
 }
