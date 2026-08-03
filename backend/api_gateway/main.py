@@ -2,6 +2,7 @@ from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import Response
 from fastapi.middleware.cors import CORSMiddleware
 import httpx
+import os
 
 from .security import is_public_path, extract_spotify_id_from_request
 
@@ -16,11 +17,11 @@ app.add_middleware(
 )
 
 SERVICES = {
-    "auth":  "http://authentication_service:8001",
-    "music": "http://music_service:8002",
-    "dashboard": "http://dashboard_service:8005",
-    "recommendation": "http://recommendation_service:8004",
-    "rag": "http://rag_service:8006",
+    "auth":  os.getenv("AUTH_SERVICE_URL", "http://authentication_service:8001"),
+    "music": os.getenv("MUSIC_SERVICE_URL", "http://music_service:8002"),
+    "dashboard": os.getenv("DASHBOARD_SERVICE_URL", "http://dashboard_service:8005"),
+    "recommendation": os.getenv("RECOMMENDATION_SERVICE_URL", "http://recommendation_service:8004"),
+    "rag": os.getenv("RAG_SERVICE_URL", "http://rag_service:8006"),
 }
 
 

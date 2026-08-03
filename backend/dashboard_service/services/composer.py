@@ -16,11 +16,12 @@
 # ----------------------------------------------------------------------------
 
 import asyncio
-
+import os
 import httpx
 
-MUSIC_URL = "http://music_service:8002"
-RECOMMENDATION_URL = "http://recommendation_service:8004"
+MUSIC_URL = os.getenv("MUSIC_SERVICE_URL", "http://music_service:8002")
+RECOMMENDATION_URL = os.getenv("RECOMMENDATION_SERVICE_URL", "http://recommendation_service:8004")
+
 
 # Un dashboard son cuatro llamadas internas, todas contra servicios de nuestra
 # propia red: si una tarda más que esto, algo va mal y es mejor enseñar la

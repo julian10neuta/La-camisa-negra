@@ -7,6 +7,7 @@
 from datetime import datetime, timedelta
 import httpx
 from redis import Redis
+import os
 
 
 class TokenService:
@@ -21,8 +22,9 @@ class TokenService:
 
     def __init__(self, redis_client: Redis):
         self.redis = redis_client
-        self.auth_service_url = "http://authentication_service:8001/auth/tokens"
-
+        self.auth_service_url = os.getenv("AUTH_SERVICE_URL", "http://authentication_service:8001") + "/auth/tokens"
+        
+                
     async def get_token(self, spotify_id: str) -> str:
         cache_key = f"spotify_token:{spotify_id}"
 
