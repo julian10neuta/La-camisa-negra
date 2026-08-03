@@ -404,15 +404,9 @@ button {
 }
 
 .brand__badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  color: #fff;
-  font-size: 1rem;
+  object-fit: contain;
 }
 
 /* ============================================================================

@@ -9,6 +9,7 @@
 
 import { NavLink } from "react-router-dom";
 import PlayerBar from "./PlayerBar";
+import auroraLogo from "../assets/aurora-logo.png";
 
 // NavLink pinta la clase "is-active" automáticamente cuando la ruta coincide.
 function Item({ to, icon, label, disabled }) {
@@ -34,7 +35,7 @@ function Item({ to, icon, label, disabled }) {
 function Brand() {
   return (
     <span className="brand">
-      <span className="brand__badge">♪</span>
+      <img className="brand__badge" src={auroraLogo} alt="Aurora" />
       Aurora
     </span>
   );
