@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-
+import { GATEWAY } from '../api'
 // Página de prueba MÍNIMA para comprobar que la reproducción con el
 // Spotify Web Playback SDK funciona. No es la versión final del reproductor,
 // solo sirve para validar la capacidad de reproducir audio dentro del navegador.
 
-const GATEWAY = 'http://localhost:8000'
 // Canción de prueba fija (Mr. Brightside - The Killers). Cambia el URI si quieres.
 const TRACK_URI = 'spotify:track:3n3Ppam7vgaVa1iaRUc9Lp'
 

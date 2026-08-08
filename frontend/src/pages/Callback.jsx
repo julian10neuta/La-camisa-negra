@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { GATEWAY } from "../api";
 
 export default function Callback() {
   const navigate = useNavigate();
@@ -18,7 +19,7 @@ export default function Callback() {
       return;
     }
 
-    fetch("http://127.0.0.1:8000/auth/callback", {
+    fetch(`${GATEWAY}/auth/callback`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ code }),
@@ -35,7 +36,7 @@ export default function Callback() {
         // No la esperamos (nada de await): importar toda la biblioteca puede tardar
         // varios segundos y no debe bloquear la entrada al dashboard. Si falla, se
         // reintenta en el próximo login (el historial es aditivo).
-        fetch("http://127.0.0.1:8000/music/interactions/sync", {
+        fetch(`${GATEWAY}/music/interactions/sync`, {
           method: "POST",
           headers: { Authorization: `Bearer ${data.access_token}` },
         }).catch((e) => {

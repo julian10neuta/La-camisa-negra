@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     # Redis
     REDIS_HOST: str = "redis_cache"
     REDIS_PORT: int = 6379
+    REDIS_PASSWORD: str = "secretpassword"
 
     # Spotify
     SPOTIFY_CLIENT_ID: str = ""

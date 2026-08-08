@@ -9,7 +9,7 @@
 // mantenemos todo en un solo host.
 // ----------------------------------------------------------------------------
 
-export const GATEWAY = "http://127.0.0.1:8000";
+export const GATEWAY = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 // El JWT propio de la app (no el token de Spotify). Lo guarda el Callback tras
 // el login y lo usamos como Bearer en cada request protegida.
