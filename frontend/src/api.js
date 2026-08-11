@@ -310,7 +310,7 @@ export async function askAboutSong(spotifyTrackId, question, song = null) {
 
 // Pide al backend la URL de autorización de Spotify para arrancar el OAuth.
 export async function getLoginUrl() {
-  const res = await fetch(`${GATEWAY}/auth/login-url`);
+  const res = await fetch(`${GATEWAY}/auth/login-url`, { cache: "no-store" });
   await ensureOk(res);
-  return res.json(); // { url }
+  return res.json();
 }
