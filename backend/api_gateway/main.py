@@ -52,10 +52,18 @@ async def proxy_request(target_url: str, request: Request, extra_headers: dict =
         except httpx.RequestError as exc:
             raise HTTPException(status_code=503, detail=f"Servicio no disponible: {exc}")
 
-    # Filtramos set-cookie para manejarlo manualmente si hace falta
+    # Filtramos set-cookie y headers problemáticos de codificación/longitud
+    excluded_headers = {
+        "set-cookie", 
+        "content-encoding", 
+        "content-length", 
+        "transfer-encoding", 
+        "connection"
+    }
+    
     headers_to_forward = {
         k: v for k, v in response.headers.items()
-        if k.lower() != "set-cookie"
+        if k.lower() not in excluded_headers
     }
 
     return Response(
